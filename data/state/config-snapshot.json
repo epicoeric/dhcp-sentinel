@@ -1,0 +1,42 @@
+{
+  "interface": "en0",
+  "timeout_seconds": 5,
+  "retries": 1,
+  "validation_mode": "strict",
+  "trusted_list_version": "2026-03-10",
+  "trusted_dhcp_servers": [
+    {
+      "name": "dhcp-core-01",
+      "ip": "192.168.1.10",
+      "mac": "00:11:22:33:44:55",
+      "server_identifier": "192.168.1.10"
+    },
+    {
+      "name": "dhcp-core-02",
+      "ip": "192.168.1.11",
+      "mac": "00:11:22:33:44:66",
+      "server_identifier": "192.168.1.11"
+    }
+  ],
+  "logging": {
+    "level": "info",
+    "format": "json",
+    "path": "./data/logs/dhcp-detector.log"
+  },
+  "transport": {
+    "mode": "http",
+    "endpoint": "http://127.0.0.1:8000/api/v1/ingest"
+  },
+  "sensor": {
+    "host": "127.0.0.1",
+    "port": 8999,
+    "allow_fixture_mode": true,
+    "default_mode": "live",
+    "watchdog_interval_seconds": 60,
+    "watchdog_autostart": false
+  },
+  "storage": {
+    "database_path": "./data/state/detector.db",
+    "snapshot_path": "./data/state/config-snapshot.json"
+  }
+}

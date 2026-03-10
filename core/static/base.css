@@ -1,0 +1,236 @@
+:root {
+  --bg-canvas: #0a0a0a;
+  --bg-surface-1: #141414;
+  --bg-surface-2: #1a1a1a;
+  --bg-surface-3: #222222;
+  --brand-yellow: #ffd400;
+  --brand-yellow-dark: #e5be00;
+  --white: #ffffff;
+  --gray-100: #e9e9e9;
+  --gray-300: #b8b8b8;
+  --gray-500: #6b6b6b;
+  --gray-700: #2a2a2a;
+  --success: #19c37d;
+  --warning: #ffb020;
+  --danger: #ff4d4f;
+  --info: #2f80ed;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at top right, rgba(255, 212, 0, 0.08), transparent 28%), var(--bg-canvas);
+  color: var(--white);
+  font-family: "Space Grotesk", sans-serif;
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.canvas-grid {
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at center, black 48%, transparent 92%);
+  pointer-events: none;
+}
+
+.shell {
+  width: min(1440px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 100%), var(--bg-surface-1);
+  border: 1px solid var(--gray-700);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+.topbar,
+.block-head,
+.hero-matrix,
+.metrics,
+.main-grid,
+.topbar-meta {
+  display: grid;
+  gap: 16px;
+}
+
+.topbar {
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  margin-bottom: 20px;
+}
+
+.topbar-meta {
+  grid-auto-flow: column;
+  align-items: center;
+  justify-content: end;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+.title-credit {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--gray-300);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.title-credit:hover,
+.title-credit:focus-visible {
+  color: var(--brand-yellow);
+  transform: translateX(2px);
+}
+
+.title-credit:focus-visible {
+  outline: 1px solid var(--brand-yellow);
+  outline-offset: 4px;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 3.4vw, 3rem);
+  line-height: 1.04;
+  max-width: 14ch;
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+.eyebrow,
+.section-kicker,
+.label,
+.meta-chip {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.eyebrow,
+.section-kicker,
+.label,
+.tiny,
+.meta-chip {
+  font-size: 0.72rem;
+}
+
+.eyebrow,
+.section-kicker,
+.muted,
+.label {
+  color: var(--gray-300);
+}
+
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--gray-700);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.language-switcher {
+  display: grid;
+  gap: 6px;
+  min-width: 108px;
+}
+
+.language-label {
+  color: var(--gray-300);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+#languageSelect {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--gray-700);
+  border-radius: 999px;
+  background: var(--bg-surface-2);
+  color: var(--white);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8rem;
+}
+
+.meta-chip-warn {
+  border-color: rgba(255, 176, 32, 0.45);
+  color: var(--warning);
+}
+
+.meta-chip-danger {
+  border-color: rgba(255, 77, 79, 0.5);
+  color: var(--danger);
+}
+
+.reveal {
+  animation: reveal 600ms ease both;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 920px) {
+  .shell {
+    width: min(100vw - 20px, 1440px);
+  }
+
+  .topbar {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar-meta {
+    grid-auto-flow: row;
+    justify-content: stretch;
+  }
+}

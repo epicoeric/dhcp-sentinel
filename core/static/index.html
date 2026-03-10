@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Q7 OPS DHCP Sentinel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/base.css?v=20260310-2" />
+    <link rel="stylesheet" href="/assets/dashboard.css?v=20260310-2" />
+    <script src="/assets/app.js?v=20260310-2" defer></script>
+  </head>
+  <body>
+    <div class="canvas-grid" aria-hidden="true"></div>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" data-i18n="eyebrow">Q7 OPS // LOCAL NETWORK DEFENSE</p>
+          <h1>DHCP Sentinel</h1>
+          <a
+            class="title-credit"
+            data-i18n="titleCredit"
+            href="https://eric.epico.gold"
+            target="_blank"
+            rel="noreferrer"
+          >Powered by Eric Barros</a>
+        </div>
+        <div class="topbar-meta">
+          <label class="language-switcher" for="languageSelect">
+            <span class="language-label" data-i18n="languageLabel">Idioma</span>
+            <select id="languageSelect" data-i18n-aria-label="languageSelectorAria" aria-label="Language selector">
+              <option value="pt-BR">PT-BR</option>
+              <option value="en-US">EN</option>
+            </select>
+          </label>
+          <span class="meta-chip" id="coreStatus">CORE OFFLINE</span>
+          <span class="meta-chip meta-chip-warn" id="sensorStatus">SENSOR OFFLINE</span>
+        </div>
+      </header>
+
+      <section class="hero panel reveal">
+        <div class="hero-copy">
+          <p class="section-kicker" data-i18n="heroKicker">Rogue DHCP Monitoring</p>
+          <h2 data-i18n="heroTitle">Varrer, validar e reagir antes do impacto operacional.</h2>
+          <p class="muted" data-i18n="heroBody">
+            Sondagem ativa com Scapy no host, classificação central no core e evidências persistidas localmente.
+          </p>
+          <div class="hero-matrix">
+            <div>
+              <span class="label" data-i18n="validationModeLabel">Modo de validação</span>
+              <strong id="validationMode">STRICT</strong>
+            </div>
+            <div>
+              <span class="label" data-i18n="interfaceLabel">Interface monitorada</span>
+              <strong id="networkInterface">-</strong>
+            </div>
+            <div>
+              <span class="label" data-i18n="lastRunLabel">Última execução</span>
+              <strong id="lastRunAt">Sem histórico</strong>
+            </div>
+          </div>
+        </div>
+        <aside class="hero-control panel-inner">
+          <div class="sweep"></div>
+          <p class="section-kicker" data-i18n="runbookKicker">Runbook local</p>
+          <label for="scanMode" data-i18n="scanModeLabel">Modo de execução</label>
+          <select id="scanMode">
+            <option value="live" data-i18n="scanModeLive">Live Scan</option>
+            <option value="watchdog" data-i18n="scanModeWatchdog">Watchdog</option>
+          </select>
+          <div class="watchdog-card">
+            <div class="watchdog-row">
+              <span class="label" data-i18n="watchdogStatusLabel">Watchdog</span>
+              <span class="badge badge-warning" id="watchdogStateChip">Parado</span>
+            </div>
+            <div class="watchdog-row">
+              <span class="label" data-i18n="watchdogIntervalLabel">Intervalo</span>
+              <strong id="watchdogInterval">60s</strong>
+            </div>
+            <div class="watchdog-row">
+              <span class="label" data-i18n="watchdogLastRunLabel">Último ciclo</span>
+              <strong id="watchdogLastRun">Sem histórico</strong>
+            </div>
+            <div class="watchdog-row">
+              <span class="label" data-i18n="watchdogNextRunLabel">Próximo ciclo</span>
+              <strong id="watchdogNextRun">Não agendado</strong>
+            </div>
+            <p class="tiny muted" id="watchdogHint" data-i18n="watchdogHintIdle">Watchdog inativo.</p>
+          </div>
+          <button id="scanButton" class="scan-trigger" type="button" aria-live="polite">
+            <span class="scan-trigger-copy">
+              <span class="scan-trigger-label">Iniciar checagem</span>
+              <span class="scan-trigger-meta">Broadcast DHCPDISCOVER</span>
+            </span>
+            <span class="scan-trigger-icon" aria-hidden="true"></span>
+          </button>
+          <p class="tiny muted" data-i18n="scanHelp">
+            O modo live depende de permissões elevadas no host e interface correta no arquivo de configuração.
+          </p>
+        </aside>
+      </section>
+
+      <section class="metrics reveal" data-i18n-aria-label="metricsAriaLabel" aria-label="Métricas principais">
+        <article class="metric panel"><span class="label" data-i18n="metricRuns">Execuções</span><strong id="metricRuns">0</strong></article>
+        <article class="metric panel"><span class="label" data-i18n="metricRogues">Rogue events</span><strong id="metricRogues">0</strong></article>
+        <article class="metric panel"><span class="label" data-i18n="metricTrusted">Respostas confiáveis</span><strong id="metricTrusted">0</strong></article>
+        <article class="metric panel"><span class="label" data-i18n="metricAnomalies">Anomalias técnicas</span><strong id="metricAnomalies">0</strong></article>
+      </section>
+
+      <section class="main-grid reveal">
+        <section class="stack">
+          <article class="panel block">
+            <div class="block-head">
+              <div>
+                <p class="section-kicker" data-i18n="threatFeedKicker">Threat feed</p>
+                <h3 data-i18n="recentEventsTitle">Eventos recentes</h3>
+              </div>
+              <span class="meta-chip meta-chip-danger" id="eventCountChip">0 alertas</span>
+            </div>
+            <div class="timeline" id="eventsList"></div>
+          </article>
+
+          <article class="panel block">
+            <div class="block-head">
+              <div>
+                <p class="section-kicker" data-i18n="executionLedgerKicker">Execution ledger</p>
+                <h3 data-i18n="recentRunsTitle">Execuções recentes</h3>
+              </div>
+            </div>
+            <div class="run-table" id="runsList"></div>
+          </article>
+        </section>
+
+        <section class="stack">
+          <article class="panel block">
+            <div class="block-head">
+              <div>
+                <p class="section-kicker" data-i18n="truthRegistryKicker">Truth registry</p>
+                <h3 data-i18n="trustedListTitle">Whitelist DHCP</h3>
+              </div>
+            </div>
+            <div class="trusted-list" id="trustedList"></div>
+          </article>
+
+          <article class="panel block">
+            <div class="block-head">
+              <div>
+                <p class="section-kicker" data-i18n="telemetryKicker">Telemetry</p>
+                <h3 data-i18n="consoleTitle">Console operacional</h3>
+              </div>
+            </div>
+            <div class="console" id="consoleLog" aria-live="polite"></div>
+          </article>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

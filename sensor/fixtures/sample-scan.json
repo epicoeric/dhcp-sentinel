@@ -1,0 +1,45 @@
+{
+  "sensor_id": "dhcp-sensor-host",
+  "started_at": "2026-03-10T15:00:00+00:00",
+  "completed_at": "2026-03-10T15:00:03+00:00",
+  "status": "ok",
+  "interface": "en0",
+  "timeout_seconds": 5,
+  "retries": 1,
+  "transaction_id": "0xfeedbeef",
+  "client_mac": "02:9f:2a:88:31:11",
+  "responses": [
+    {
+      "timestamp": "2026-03-10T15:00:02+00:00",
+      "interface": "en0",
+      "source_ip": "192.168.1.10",
+      "source_mac": "00:11:22:33:44:55",
+      "server_identifier": "192.168.1.10",
+      "message_type": "offer",
+      "transaction_id": "0xfeedbeef",
+      "offered_ip": "192.168.1.120",
+      "options": {
+        "router": "192.168.1.1",
+        "name_server": [
+          "1.1.1.1",
+          "8.8.8.8"
+        ]
+      }
+    },
+    {
+      "timestamp": "2026-03-10T15:00:02+00:00",
+      "interface": "en0",
+      "source_ip": "192.168.1.200",
+      "source_mac": "aa:bb:cc:dd:ee:ff",
+      "server_identifier": "192.168.1.200",
+      "message_type": "offer",
+      "transaction_id": "0xfeedbeef",
+      "offered_ip": "192.168.1.121",
+      "options": {
+        "router": "192.168.1.254",
+        "domain": "rogue.local"
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,11 @@
+services:
+  core:
+    build:
+      context: .
+      dockerfile: core/Dockerfile
+    container_name: dhcp-detector-core
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
